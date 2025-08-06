@@ -1,0 +1,109 @@
+@use 'vars';
+@mixin button {
+    min-width: 111px;
+    height: 48px;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 32px;
+    color: #1C3554;
+    background: none;
+    border: 1px solid #1C3554;
+    border-radius: 8px;
+    padding: 0 32px;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    
+
+    &:hover {
+        color: #F72585;
+        border: 1px solid #F72585;
+        animation: hover 0.3s ease-in-out;
+    }
+    &:active {
+        background-color: #FA6BAC;
+        color: #fff;
+        border: none;
+    }
+}
+
+@mixin button-default {
+    background-color: #F72585;
+    border-radius: 8px;
+    border: none;
+    color: #fff;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    &:hover {
+        background-color: #F72585;
+        border: none;
+        color: #fff;
+        animation: hover 0.3s ease-in-out;
+    }
+    &:active {
+        background-color: #FA6BAC;
+        border: none;
+        color: #fff;
+    }
+}
+@mixin links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 167px;
+    height: 48px;
+    font-family: vars.$font-montserrat;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 8px 32px;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+
+    &:hover {
+        color: #F72585;
+        border: 1px solid #F72585;
+        animation: hover 0.3s ease-in-out;
+    }
+    &:active {
+        background-color: #FA6BAC;
+        color: #fff;
+        border: none;
+    }
+}
+
+@mixin links-active {
+    font-family: vars.$font-montserrat;
+    background-color: #F72585;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    &:hover {   
+        color: #fff;
+        border: none;
+        animation: hover 0.3s ease-in-out;
+    }
+    &:active {  
+        background-color: #FA6BAC;
+        color: #fff;
+        border: none;
+    }
+}
+
+@keyframes hover {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+
+
+
+

@@ -1,0 +1,767 @@
+@use 'vars' as vars;
+@use 'mixins' as *;
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: #AAAAAA
+}
+
+body {
+    font-family: 'Rubik', system-ui, sans-serif;
+    color: #1C3554;
+}
+
+.header {
+    padding: 36px 20px;
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'Montserrat', system-ui, sans-serif;
+        max-width: vars.$maxwidth;
+        margin: vars.$centring;
+    }
+    &__logoAndSearch {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+    }
+    &__logo {
+        width: 161px;
+        height: 32px;
+    }
+    &__search {
+        position: relative;
+    }
+    &__search-input {
+        width: 443px;
+        height: 48px;
+        border: 1px solid #CCCCCC;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 14px;
+        line-height: 24px;
+        color: #1C3554;
+        background: none;
+        outline: none;
+        &::placeholder {
+            color: #CCCCCC;
+            font-family: inherit;
+        }
+    }
+    &__search-button {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        width: 24px;
+        height: 24px;
+        border: none;
+        background-color: #fff;
+        cursor: pointer;
+    }
+    &__authorization {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+    }
+    &__inviteAdvice {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 32px;
+    }
+    &__buttons {
+        display: flex;
+        gap: 16px;
+    }
+    &__button {
+        @include button;
+        &-default {
+            @include button-default;
+            width: 129px;
+        }
+    }
+}
+
+.main {
+    &__section {
+        margin-bottom: 88px;
+    }
+    &__container {
+        width: vars.$maxwidth;
+        margin: vars.$centring;
+    }
+    &__banner-content {
+        display: flex;
+        gap: 56px;
+    }
+    &__banner-context {
+        display: flex;
+        flex-direction: column;
+    }
+    &__title {
+        width: 610px;
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 88px;
+        margin: 23px  0 24px;
+    }
+    &__text { 
+        font-family: vars.$font-montserrat;
+        width: 647px;
+        font-size: 16px;
+        line-height: 27px;
+        letter-spacing: 0;
+        margin-bottom: 66px;
+    }
+    &__input {
+        position: relative;
+        width: 610px;
+
+    }
+    &__search-input {
+        width: 100%;
+        height: 80px;
+        padding: 0 16px 0 56px;
+        border: none;
+        outline: none;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 16px;
+        color: #021934;
+        background-color: #fff;
+        &::placeholder {
+            color: #CCCCCC;
+            
+        }
+    }
+    &__search-icon {
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        border: none;
+        background-color: #fff;
+        cursor: pointer;
+    }
+    &__search-button {
+        @include button;
+        @include button-default;
+        width: 121px;
+        height: 56px;
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        z-index: 3;
+        
+    }
+    &__features {
+        margin-top: 56px;
+        display: flex;
+        gap: 48px;
+        margin-bottom: 88px;
+    }
+    &__feature {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        & img {
+            width: 24px;
+            height: 24px;
+        }
+        &-text {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+    }
+    &__banner{
+        width: 100%;
+        max-width: 1360px;
+        padding: 65px 64px 0;
+        background-color: #021934;
+        margin: vars.$centring;
+        color: #fff;
+        overflow: hidden;
+
+        &-picture {
+        position: relative;
+        width: 529px;
+        height: 683px;
+        background: #E5E5E5;
+        border-radius: 8px;
+        box-shadow: 0px 150px  100px rgba(250, 107, 172, 0.8);
+        }
+        &-bell {
+            position: absolute;
+            top: 47px;
+            left: 71px;
+        }
+        &-love {
+            position: absolute;
+            top: 375px;
+            left: 47px;
+        }
+        &-verification {
+            position: absolute;
+            top: 292px;
+            right: 0;
+        }
+        &-fedback {
+            position: absolute;
+            text-align: center;
+            bottom: 48px;
+            right: 30px;
+            width: 184px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #fff;
+        }
+        &-count{
+            color: vars.$color-text;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 2px 0 4px;
+        }
+        &-total {
+            color: vars.$color-text;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+    }
+    &__courses {
+        width: vars.$maxwidth;
+        margin: vars.$centring;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        &-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 62px;
+        }
+        &-nav {
+            max-width: 941px;
+            margin-bottom: 32px;
+        }
+        &-list {
+            display: flex;
+            gap: 24px;
+        }
+        &-item {
+            @include links;
+        }
+        &-item-active {
+            @include links-active;
+            & a {
+                color: #fff;
+            }
+        }
+        &-cards {
+            display: flex;
+            column-gap: 16px;
+            row-gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        &-card {
+            max-width: 295px;
+            padding: 16px;
+            flex: 1 1 calc(25% - 16px);
+            border-radius: 8px;
+            &:hover {
+                transform: translateY(-10px);
+                transition: all 0.3s ease-in-out;
+                box-shadow: 40px 40px 57px 0px rgba(0, 0, 0, 0.1);
+            }
+        }
+        &-picture {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &-img {
+            width: 263px;
+            height: 208px;
+            border-radius: 8px;
+            background: #CCCCCC;
+        }
+        &-badje {
+            background-color: #4586D6;
+            border-radius: 8px;
+            display: flex;
+            font-family: vars.$font-montserrat;
+            transform: translateY(-20px);
+            justify-content: center;
+            align-items: center;
+            height: 32px;
+            padding: 0 24px;
+            &-text {
+                color: #fff;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        }
+        &-info {
+            transform: translateY(-2px);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        &-subtitle {
+            width: 255px;
+            text-transform: capitalize;
+            font-size: 16px;
+            color: vars.$color-text;
+            font-weight: 500;
+            line-height: 24px;
+            white-space: pre-line;
+        }
+        &-team {
+            font-family: vars.$font-montserrat;
+            color: #F72585;
+            font-size: 12px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+        &-rating {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        &-rating img {
+            width: 96.3px;
+            height: 16px;
+        }
+        &-count {
+            font-family: vars.$font-montserrat;
+            color: #808080;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 24px;
+        }
+        &-cost {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        &-original {
+            text-decoration: line-through;
+            color: #CCCCCC;
+            font-size: 16px;
+            line-height: 27px;
+
+        }
+        &-discount {
+            color: vars.$color-text;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+        }
+
+        &-button {
+            @include button-default;
+            font-family: vars.$font-montserrat;
+            width: 288px;
+            height: 60px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 54px;
+        }
+
+    }
+
+}
+
+
+@media (max-width: 1400px) {
+    .header {
+        &__container {
+            max-width: 900px;
+        }
+        &__search-input {
+            width: 200px;
+        }
+    }
+    
+    .main {
+        &__container {
+            width: 900px;
+            max-width: 1400px;
+        }
+        
+        &__banner {
+            max-width: 1400px;
+            &-content {
+                flex-wrap: wrap;
+            }
+            &-picture {
+                margin: 0 auto;
+            }
+        }
+        
+        &__courses {
+            max-width: 900px;
+        }
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 768px) {
+    .header {
+        padding: 24px 16px;
+        
+        &__container {
+            width: 100%;
+            max-width: 768px;
+        }
+        
+        &__search{
+            display: none;
+        }
+        &__logoAndSearch {
+            gap: 16px;
+        }
+        
+        &__authorization {
+            gap: 16px;
+        }
+        
+        &__inviteAdvice {
+            font-size: 14px;
+        }
+    }
+    
+    .main {
+        &__container {
+            width: 100%;
+            max-width: 768px;
+        }
+        
+        &__banner {
+            padding: 40px 32px 0;
+            max-width: 768px;
+        }
+        
+        &__banner-content {
+            gap: 32px;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        &__title {
+            width: 100%;
+            font-size: 48px;
+            line-height: 64px;
+            text-align: center;
+        }
+        
+        &__text {
+            width: 100%;
+            text-align: center;
+        }
+        
+        &__input {
+            align-self: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        &__features {
+            justify-content: center;
+            gap: 32px;
+        }
+        
+        &__banner-picture {
+            width: 400px;
+            height: 520px;
+        }
+        
+        &__courses {
+            width: 100%;
+            max-width: 768px;
+        }
+        
+        &__courses-cards {
+            gap: 16px;
+        }
+        
+        &__courses-card {
+            flex: 1 1 calc(50% - 16px);
+            max-width: 350px;
+        }
+        
+        &__courses-nav {
+            max-width: 600px;
+        }
+        
+        &__courses-list {
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .header {
+        padding: 16px 12px;
+        
+        &__container {
+            width: 100%;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        &__logo {
+            width: 120px;
+            height: 24px;
+        }
+        
+        &__search {
+            display: none;
+        }
+        
+        &__authorization {
+            width: 100%;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+        
+        &__buttons {
+            justify-content: center;
+        }
+        
+        &__inviteAdvice {
+            display: none;
+        }
+    }
+    
+    .main {
+        &__section {
+            margin-bottom: 48px;
+        }
+        
+        &__container {
+            width: 100%;
+            padding: 0 16px;
+        }
+        
+        &__banner {
+            padding: 24px 16px 0;
+            max-width: 100%;
+            border-radius: 0;
+        }
+        
+        &__banner-content {
+            gap: 24px;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        &__title {
+            width: 100%;
+            font-size: 32px;
+            line-height: 44px;
+            text-align: center;
+            margin: 16px 0 16px;
+        }
+        
+        &__text {
+            width: 100%;
+            font-size: 14px;
+            line-height: 22px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        &__input {
+            align-self: center;
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        &__search-input {
+            height: 60px;
+            font-size: 14px;
+        }
+        
+        &__search-button {
+            display: none;
+        }
+        
+        &__features {
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+        
+        &__feature {
+            justify-content: center;
+        }
+        
+        &__banner-picture {
+            width: 280px;
+            height: 360px;
+        }
+        
+        &__banner-bell {
+            top: 24px;
+            left: 24px;
+            width: 32px;
+            height: 32px;
+        }
+        
+        &__banner-love {
+            top: 200px;
+            left: 24px;
+            width: 32px;
+            height: 32px;
+        }
+        
+        &__banner-verification {
+            top: 160px;
+            right: 0;
+            width: 32px;
+            height: 32px;
+        }
+        
+        &__banner-fedback {
+            bottom: 24px;
+            right: 16px;
+            width: 140px;
+            padding: 12px;
+            & img {
+                width: 120px;
+            }
+        }
+        
+        &__banner-count {
+            font-size: 20px;
+        }
+        
+        &__banner-total {
+            font-size: 14px;
+        }
+        
+        &__courses {
+            width: 100%;
+            padding: 0 16px;
+        }
+        
+        &__courses-title {
+            font-size: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        
+        &__courses-nav {
+            max-width: 100%;
+            margin-bottom: 24px;
+        }
+        
+        &__courses-list {
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        &__courses-item {
+            min-width: 120px;
+            height: 40px;
+            font-size: 14px;
+        }
+        
+        &__courses-cards {
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        &__courses-card {
+            flex: 1 1 100%;
+            max-width: 100%;
+            padding: 12px;
+        }
+        
+        &__courses-picture {
+            align-items: center;
+        }
+        
+        &__courses-img {
+            width: 100%;
+            max-width: 280px;
+            height: 180px;
+        }
+        
+        &__courses-badje {
+            transform: translateY(-16px);
+            height: 28px;
+            padding: 0 16px;
+        }
+        
+        &__courses-badje-text {
+            font-size: 11px;
+        }
+        
+        &__courses-info {
+            transform: translateY(-8px);
+            gap: 6px;
+        }
+        
+        &__courses-subtitle {
+            width: 100%;
+            font-size: 14px;
+            line-height: 20px;
+        }
+        
+        &__courses-team {
+            font-size: 11px;
+        }
+        
+        &__courses-rating img {
+            width: 80px;
+            height: 14px;
+        }
+        
+        &__courses-count {
+            font-size: 12px;
+        }
+        
+        &__courses-original {
+            font-size: 14px;
+        }
+        
+        &__courses-discount {
+            font-size: 20px;
+        }
+        
+        &__courses-button {
+            width: 100%;
+            max-width: 280px;
+            height: 48px;
+            font-size: 14px;
+            margin-top: 32px;
+        }
+    }
+}
